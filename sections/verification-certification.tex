@@ -27,34 +27,45 @@ Where calibration construction does not produce a result that passes all of the 
 The current set of tests and the criteria used for acceptance are detailed in DMTN-101, with a brief summary listed in Table~\ref{tab:verification_tests}.
 It is likely that we will expand the list of verification tests calculated for calibrations as our familiarity with the camera and data improves.
 
-\begin{deluxetable*}{lllll}[t!]
+\startlongtable
+\begin{deluxetable*}{>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}}
     \tablecaption{Brief summary of verification tests.\label{tab:verification_tests}}
     \tablehead{
-        \colhead{Calibration Product} & \colhead{Quantity} & \colhead{Requirement} &
-        \colhead{Description} & \colhead{Measured}
+        Calibration Product & Quantity & Requirement &
+        Description & Measured
     }
     \startdata
-        All inputs & \parbox[t]{0.17\textwidth}{\raggedright Visual inspection\strut} & \parbox[t]{0.18\textwidth}{\raggedright No stray light or other artifacts\strut} & \parbox[t]{0.29\textwidth}{\raggedright Every input bias, dark, and flat frame is checked by eye. Frames with stray light, light leaks, or other unexpected features are removed before combining.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Bias & \parbox[t]{0.17\textwidth}{\raggedright Image mean\strut} & \parbox[t]{0.18\textwidth}{\raggedright Consistent with 0.0\strut} & \parbox[t]{0.29\textwidth}{\raggedright The bias frame should leave no significant signal behind.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Clipped stdev per amplifier\strut} & \parbox[t]{0.18\textwidth}{\raggedright Within 5\% of the read noise\strut} & \parbox[t]{0.29\textwidth}{\raggedright The bias frame should not add noise to the image. Enough frames are combined so the effective read noise grows by less than 2.5\%.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Unclipped stdev after CR rejection\strut} & \parbox[t]{0.18\textwidth}{\raggedright Consistent with the clipped stdev\strut} & \parbox[t]{0.29\textwidth}{\raggedright Once cosmic rays are removed, no outlier pixels should remain.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Dark & \parbox[t]{0.17\textwidth}{\raggedright Image mean\strut} & \parbox[t]{0.18\textwidth}{\raggedright Consistent with 0.0\strut} & \parbox[t]{0.29\textwidth}{\raggedright The dark frame should fully remove the dark current.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Clipped stdev per amplifier\strut} & \parbox[t]{0.18\textwidth}{\raggedright Within 5\% of the read noise\strut} & \parbox[t]{0.29\textwidth}{\raggedright The dark frame should not add noise to the image. As with the bias, the effective read noise should grow by less than 2.5\%.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Unclipped stdev after CR rejection\strut} & \parbox[t]{0.18\textwidth}{\raggedright Consistent with the clipped stdev\strut} & \parbox[t]{0.29\textwidth}{\raggedright Cosmic rays are rejected so they do not skew the result.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Difference of even and odd darks\strut} & \parbox[t]{0.18\textwidth}{\raggedright Mean consistent with 0.0, stdev consistent with dark current and read noise\strut} & \parbox[t]{0.29\textwidth}{\raggedright Two darks built from separate halves of the inputs should agree.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Defects & \parbox[t]{0.17\textwidth}{\raggedright Normalized flat median and clipped stdev\strut} & \parbox[t]{0.18\textwidth}{\raggedright Consistent with 1.0\strut} & \parbox[t]{0.29\textwidth}{\raggedright After masking defects, the remaining pixels should behave normally.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Pixels that vary between flux levels\strut} & \parbox[t]{0.18\textwidth}{\raggedright All present in the defect map\strut} & \parbox[t]{0.29\textwidth}{\raggedright Any pixel that does not respond consistently across flux levels should be masked.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Dark pixels in pocket-pumped flats\strut} & \parbox[t]{0.18\textwidth}{\raggedright All present in the defect map\strut} & \parbox[t]{0.29\textwidth}{\raggedright Charge traps found by pocket pumping should be masked.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        PTC & \parbox[t]{0.17\textwidth}{\raggedright Gain\strut} & \parbox[t]{0.18\textwidth}{\raggedright Within 5\% of the stored value\strut} & \parbox[t]{0.29\textwidth}{\raggedright The gain of each amplifier should be stable over time.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright Read noise\strut} & \parbox[t]{0.18\textwidth}{\raggedright Within 5\% of the stored value\strut} & \parbox[t]{0.29\textwidth}{\raggedright The read noise of each amplifier should be stable over time.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright PTC turnoff\strut} & \parbox[t]{0.18\textwidth}{\raggedright At least 90{,}000\,e$^-$\strut} & \parbox[t]{0.29\textwidth}{\raggedright Each amplifier should meet the full well requirement.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        & \parbox[t]{0.17\textwidth}{\raggedright BFE coefficient $a_{00}$\strut} & \parbox[t]{0.18\textwidth}{\raggedright Within 5$\sigma$ of the detector population mean\strut} & \parbox[t]{0.29\textwidth}{\raggedright The coefficient is set by the detector electrostatics and should only change if the operating voltages change.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Gain & \parbox[t]{0.17\textwidth}{\raggedright Gain from a flat pair\strut} & \parbox[t]{0.18\textwidth}{\raggedright Within 5\% of the stored value\strut} & \parbox[t]{0.29\textwidth}{\raggedright A quick check of the gain between full PTC runs.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Brighter-fatter & \parbox[t]{0.17\textwidth}{\raggedright Size-magnitude relation of isolated stars, $\delta T_{\mathrm{PSF}}/T_{\mathrm{PSF}}$\strut} & \parbox[t]{0.18\textwidth}{\raggedright Below $10^{-3}$ up to saturation \citep{LPM-17}\strut} & \parbox[t]{0.29\textwidth}{\raggedright After BFE correction of on-sky images with low sky background, the PSF size (FWHM) of isolated stars should not change with stellar flux.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Linearity & \parbox[t]{0.17\textwidth}{\raggedright Residual nonlinearity\strut} & \parbox[t]{0.18\textwidth}{\raggedright Below 0.01\% for spline} & \parbox[t]{0.29\textwidth}{\raggedright A new linearizer fit to data already corrected by the candidate should find almost nothing left to correct.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Deferred charge & \parbox[t]{0.17\textwidth}{\raggedright Serial EPER per amplifier\strut} & \parbox[t]{0.18\textwidth}{\raggedright Below $5\times10^{-6}$ up to saturation\strut} & \parbox[t]{0.29\textwidth}{\raggedright After deferred charge correction, the charge left in the serial overscan should stay below the requirement at every signal level.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
-        Crosstalk & \parbox[t]{0.17\textwidth}{\raggedright Median and clipped mean with spots masked\strut} & \parbox[t]{0.18\textwidth}{\raggedright Equal within statistical error\strut} & \parbox[t]{0.29\textwidth}{\raggedright After correction, no crosstalk ghosts should remain around the bright spots.\strut} & \parbox[t]{0.10\textwidth}{\raggedright \strut} \\
+        All inputs & Visual inspection & No stray light or other artifacts & Every input bias, dark, and flat frame is checked by eye. Frames with stray light, light leaks, or other unexpected features are removed before combining. & -- \\
+        \hline
+        Bias & Bias-corrected bias mean & Consistent with 0.0 & The bias-corrected bias frame should leave no significant signal behind. & $-0.007 \pm 0.032$~e$^-$ \\
+         & Clipped stdev per amplifier & Within 5\% of the read noise & The bias frame should not add noise to the image. Enough frames are combined so the effective read noise grows by less than 2.5\%. & $+0.03\%$ (max $+4.4\%$) \newline Adds $0.13\%$ of read noise \\
+         & Unclipped stdev after CR rejection & Consistent with the clipped stdev & Once cosmic rays are removed, no outlier pixels should remain. & $1.016$ (max $1.018$) \\
+        \hline
+        Dark & Bias- and dark-corrected dark mean & Consistent with 0.0 & The dark frame should fully remove the dark current. & $0.015 \pm 0.044$~e$^-$ \\
+         & Clipped stdev per amplifier & Within 5\% of the read noise & The dark frame should not add noise to the image. As with the bias, the effective read noise should grow by less than 2.5\%. & $-0.22\%$ (max $+3.3\%$) \newline Adds $0.29\%$ of read noise \\
+         & Unclipped stdev after CR rejection & Consistent with the clipped stdev & Cosmic rays are rejected so they do not skew the result. & $1.016$ (max $1.017$) \\
+         & Difference of even and odd darks & Mean consistent with 0.0, stdev consistent with dark current and read noise & Two darks built from separate halves of the inputs should agree. & Mean $0.019 \pm 0.043$~e$^-$ \newline Stdev $1.002\times$ expected (max $1.007$) \\
+        \hline
+        Defects & Normalized flat median and clipped stdev & Consistent with 1.0 & After masking defects, the remaining pixels should behave normally. &  \\
+         & Pixels that vary between flux levels & All present in the defect map & Any pixel that does not respond consistently across flux levels should be masked. &  \\
+         & Dark pixels in pocket-pumped flats & All present in the defect map & Charge traps found by pocket pumping should be masked. &  \\
+        \hline
+        PTC & Gain & Within 5\% of the stored value & The gain of each amplifier should be stable over time. &  \\
+         & Read noise & Within 5\% of the stored value & The read noise of each amplifier should be stable over time. &  \\
+         & PTC turnoff & At least 90{,}000\,e$^-$ & Each amplifier should meet the full well requirement. &  \\
+         & BFE coefficient $a_{00}$ & Within 5$\sigma$ of the detector population mean & The coefficient is set by the detector electrostatics and should only change if the operating voltages change. &  \\
+        \hline
+        Gain & Gain from a flat pair & Within 5\% of the stored value & A quick check of the gain between full PTC runs. &  \\
+        \hline
+        Brighter-fatter & Size-magnitude relation of isolated stars, $\delta T_{\mathrm{PSF}}/T_{\mathrm{PSF}}$ & Below $10^{-3}$ up to saturation \citep{LPM-17} & After BFE correction of on-sky images with low sky background, the PSF size (FWHM) of isolated stars should not change with stellar flux. &  \\
+        \hline
+        Linearity & Residual nonlinearity & Below 0.01\% for spline & A new linearizer fit to data already corrected by the candidate should find almost nothing left to correct. &  \\
+        \hline
+        Deferred charge & Serial EPER per amplifier & Below $5\times10^{-6}$ up to saturation & After deferred charge correction, the charge left in the serial overscan should stay below the requirement at every signal level. &  \\
+        \hline
+        Crosstalk & Median and clipped mean with spots masked & Equal within statistical error & After correction, no crosstalk ghosts should remain around the bright spots. & 
     \enddata
+    \tablecomments{Bias and dark values are for detector 94, using 40 calibrated inputs of each type. Each is the median over amplifiers, with $\pm$ the scatter between amplifiers and max the worst amplifier. Clipped stdev is the excess of the residual noise $\sigma_{\mathrm{res}}$ of a calibrated input over the PTC read noise. Adds is the increase in science image noise (31\,s dark time) from subtracting the combined frame, an upper bound since it includes real structure. Unclipped stdev is given as a ratio to the clipped stdev. The even and odd darks are compared to the expected stdev $\sigma_{\mathrm{res}}\sqrt{1/N_{\mathrm{even}} + 1/N_{\mathrm{odd}}}$.}
 \end{deluxetable*}
 
 % We list (possibly in a table) the automated verification tests for each data product (sanity checks, analysis plots, detailed plots, distributional checks, and science test images) and the thresholds that determine acceptance/rejection of different calibration data products.
