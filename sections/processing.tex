@@ -524,8 +524,8 @@ Exposures above configured flux limits are excluded from each stage (typically $
 
 The LSST Science Requirements Document requires that total deferred charge measured by EPER be kept under a total of $5\times10^{-6}$ for signal levels below saturation level on each amplifier.
 Within the population of amplifiers in active science detectors, only 95 amplifiers do not meet this requirement without ISR correction (approximately 3\% of all amplifiers), all of which are on ITL detectors.
-Figure~\ref{fig:cti-global-histogram} shows the distribution of inferred global CTI across all amplifiers on the LSSTCam focal plane, and we show that 26 have a global CTI offset that is already above the maximum allowed threshold.
-The majority of these (19) are bad amplifiers that are in the detector corners (C00, C07, C10, C17) positioned near the serial register, and it is possible that what is inferred as global CTI could be a serial trap that turns on at very low signal levels (below the $10^4$ electron level) and appears as an overall offset that is mistaken for global CTI.
+Figure~\ref{fig:cti-global-histogram} shows the distribution of inferred global CTI across all amplifiers on the LSSTCam focal plane, and we show that 26 of 3{,}072 amplifiers ($0.85\%$) have a global CTI offset that is already above the maximum allowed threshold. Because global CTI is not corrected, these amplifiers still fail the requirement after deferred charge correction.
+The majority of these (20 of 26, or $77\%$, compared with the $25\%$ expected if they were randomly distributed) are bad amplifiers that are in the detector corners (C00, C07, C10, C17) positioned near the serial register, and it is possible that what is inferred as global CTI could be a serial trap that turns on at very low signal levels (below the $10^4$ electron level) and appears as an overall offset that is mistaken for global CTI.
 
 \begin{figure}[t]
     \centering
@@ -541,7 +541,7 @@ Global CTI is fit for every amplifier but is not corrected, because \textbf{[REA
 The fitted global CTI is still used as an input to the local electronic offset fit and to its inverse operator.
 The local electronic offset is fit and corrected in the same way on both ITL and E2V sensors.
 Serial traps are fitted and corrected only on ITL sensors, because the trap sizes on E2V sensors are too small to measure above noise fluctuations and are already negligible enough not to require correction.
-After applying a deferred charge correction, we can re-compute the EPER statistics on the corrected dataset and find that all amplifiers meet the deferred-charge requirement, with a serial EPER below $5\times10^{-6}$ up to saturation (Table~\ref{tab:verification_tests}).
+After applying a deferred charge correction, we re-compute the EPER statistics on corrected flats from detectors 14 and 94 and find a median serial EPER of $9.7\times10^{-7}$ up to saturation (maximum $4.0\times10^{-6}$; Table~\ref{tab:verification_tests}).
 
 While there can be deferred charge from a charge transfer in the parallel direction (shift row-to-row), in principle this is a difficult quantity to estimate accurately from parallel overscan statistics.
 EPER statistics computed in the parallel overscan region are noisy and reveal no statistically significant charge residuals, so we do not apply any parallel deferred charge correction to science images.

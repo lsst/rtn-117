@@ -3,7 +3,7 @@
 \subsection{Limitations \& Known Issues} \label{sec:discussion:limitations}
 
 The ISR pipeline developed for LSSTCam removes the dominant instrumental signatures, but several effects remain partially corrected, unmodeled, or unmasked.
-The paragraphs below summarize known limitations (instrumental systematics not fully corrected, edge cases, validity constraints, etc.) for interpreting DP2 data, our recommendations for handling them in the context of DP2 science, and plans for near-term improvements expected before Data Release~1 (DR1).
+The paragraphs below summarize known limitations (instrumental systematics not fully corrected, edge cases, validity constraints, etc.) for interpreting DP2 data and plans for near-term improvements expected before Data Release~1 (DR1).
 
 \paragraph{Flares}
 Some science images contain localized, bright flare-like structures.
@@ -12,7 +12,7 @@ The light is likely scattered from bright stars: focused starlight may reflect f
 Similar structures appear in some flat-field images as many small edge flares (referred to as a ``comb'' pattern), possibly linked to the rough-cut silicon edge.
 So far, these features have been seen only in $y$-band, with both focused and unfocused illumination, and they are transient, consistent with a dependence on the chance alignment of bright stars with the focal-plane array.
 They are not yet fully characterized or masked in DP2 processing.
-Science users should treat anomalously bright detections/extended objects near detector edges with caution in $y$-band single-exposure and difference images, and verify suspect sources by visual inspection.
+Anomalously bright detections and extended objects near detector edges show up in single visits and difference images with no practical flag or signature.
 
 \paragraph{Residual non-linearity wiggles}
 The double-spline non-linearity model (\S\ref{sec:calibration-production:linearity}) removes the dominant signal-dependent departure from linear response, but small quasi-oscillatory residuals remain as a function of signal level.
@@ -21,9 +21,7 @@ These ``wiggles'' are irregular, clearly observed beyond noise fluctuations, and
 
 \paragraph{Differential non-linearity (DNL)}
 The DP2 linearizer corrects average amplifier non-linearity but does not yet apply a full low-signal differential non-linearity correction.
-This limitation reflects the difficulty of delivering flat-field illumination below 100 ADU/pixel with the in-dome calibration system.
-Users should exercise caution when relying on photometric or astrometric measurements at low signal levels, in particular when relying on $u$-band sky-background estimates from later processing steps, where backgrounds are typically at or below 100 ADU/pixel.
-Dithering after digitization in ISR (\S\ref{sec:isr-science}) decorrelates the quantization error, but it does not remove the bias from unequal ADC code widths, which will require a dedicated DNL correction.
+This limitation reflects the difficulty of delivering flat-field illumination below 100 ADU/pixel with the in-dome calibration system.Dithering after digitization in ISR (\S\ref{sec:isr-science}) decorrelates the quantization error, but it does not remove the bias from unequal ADC code widths, which will require a dedicated DNL correction.
 
 \paragraph{Detector vignetting models}
 Flat-field calibrations measure relative pixel and filter quantum efficiencies and throughputs under uniform illumination, but they require an accurate model of optical vignetting across the focal plane.
@@ -37,7 +35,7 @@ Because the effect is strongest near the bottom of the potential well and the fr
 Separate calibrations are appropriate for $z$- and $y$-band light, which typically convert far deeper into the silicon.
 Boundary-shift calibrations can be color-corrected by assuming a flat incident spectral energy distribution in each filter band and a depth-conversion model in silicon.
 These corrections were not enabled in DP2 because validation was incomplete, but they are expected for DR1.
-Until then, PSF photometry and shape measurements of bright sources, especially in redder bands, may retain small flux- and filter-dependent biases.
+Without them, the single wavelength-averaged correction may leave small flux- and filter-dependent residuals in the PSF photometry and shape measurements of bright sources, with an amplitude that depends on PSF size and shape.
 
 \paragraph{Fringing}
 Fringing is an interference pattern produced when narrow-band emission reflects within the thick, back-illuminated silicon of LSSTCam CCDs.
@@ -46,7 +44,7 @@ In-dome flat-field exposures (\S\ref{sec:calibration-production:flats}) imprint 
 The DP2 ISR pipeline (\S\ref{sec:isr-science}) does not include a dedicated fringe-subtraction step.
 Residual fringe structure is visible at low surface brightness in $z$- and $y$-band exposures and can bias wide-aperture photometry.
 \citet{2023PASP..135c4503G} predict a fringing amplitude of 0.04\% to 0.2\% in LSST images, depending on the location of a CCD on the focal plane, and a corresponding surface-brightness variation of about 0.6~$\mu$Jy\,arcsec$^{-2}$ in $y$-band sky-background images.
-Corrections based on their fringing models are under development, so users analyzing faint extended emission or precision surface-brightness measurements in redder bands should inspect individual exposures for quasi-periodic fringe patterns and treat affected regions with appropriate caution.
+Corrections based on their fringing models are under development; until they are applied, quasi-periodic fringe residuals limit measurements of faint extended emission and precision surface brightness in $z$- and $y$-band exposures.
 
 \subsection{Calibration Sensitivity to Camera Sequencer} \label{sec:discussion:sequencer}
 Because many instrument signatures depend on the electronic configuration of the sensor and the timing of the readout, a change to the sequencer can invalidate calibration products built under the previous one.
